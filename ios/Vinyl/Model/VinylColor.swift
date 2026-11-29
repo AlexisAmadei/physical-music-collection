@@ -34,7 +34,7 @@ enum VinylColor: String, Codable, CaseIterable, Sendable {
         case .gold: 0xFFC9_A227
         case .silver: 0xFFB8_BCC2
         case .grey: 0xFF7D_8085
-        case .brown: 0xFF6B_4A32
+        case .brown: 0xFF5A_3A22
         case .teal: 0xFF1F_8A8A
         case .bone: 0xFFE9_E1CC
         case .black: 0xFF12_1212
@@ -125,9 +125,17 @@ extension Disc {
     /// English). Nil for a Solid Disc, a Disc with no Vinyl color or a CD: those show no line.
     @MainActor
     func finishLine(in language: Language) -> String? {
-        guard let finish = shownFinish, let color = shownVinylColor else { return nil }
+        VinylColor.finishLine(color: shownVinylColor, finish: shownFinish, second: shownSecondColor, in: language)
+    }
+}
+
+extension VinylColor {
+    /// "Marbré · Rouge et noir": nil without a shown Finish and Vinyl color.
+    @MainActor
+    static func finishLine(color: VinylColor?, finish: Finish?, second: VinylColor?, in language: Language) -> String? {
+        guard let finish, let color else { return nil }
         let colors: String
-        if let second = shownSecondColor {
+        if let second {
             colors = language.string("\(color.label(in: language)) et \(second.label(in: language).lowercased())")
         } else {
             colors = color.label(in: language)
@@ -142,6 +150,15 @@ extension Draft {
 
     /// The Draft form shows the "Vinyle couleur" field on vinyl Drafts only.
     var showsVinylColorField: Bool { VinylColor.isShown(on: format) }
+
+    /// The value of the "Vinyle couleur" row of the form: "Noir" without a Vinyl color, the color when Solid
+    /// ("Rouge"), else the Finish and colors ("Marbré · Rouge et blanc"). Mirrors the Android `Disc.vinylColorSummary()`.
+    @MainActor
+    func vinylColorSummary(in language: Language) -> String {
+        guard let color = shownVinylColor else { return VinylColor.black.label(in: language) }
+        return VinylColor.finishLine(color: color, finish: shownFinish, second: shownSecondColor, in: language)
+            ?? color.label(in: language)
+    }
 
     /// The "Vinyle couleur" switch: turning it on picks Rouge, off means black (no Vinyl color) and clears the Finish
     /// and the Second color too.

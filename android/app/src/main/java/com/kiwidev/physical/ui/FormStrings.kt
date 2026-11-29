@@ -39,8 +39,6 @@ fun Finish?.displayName(): String = stringResource(
         Finish.MARBLE -> AppR.string.finish_marble
         Finish.SPLATTER -> AppR.string.finish_splatter
         Finish.SPLIT -> AppR.string.finish_split
-        Finish.GALAXY -> AppR.string.finish_galaxy
-        Finish.GLITTER -> AppR.string.finish_glitter
     },
 )
 

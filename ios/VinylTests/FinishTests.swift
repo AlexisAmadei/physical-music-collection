@@ -6,21 +6,14 @@ import Testing
 struct FinishTests {
     var red: Draft { Draft(format: .vinyl, vinylColor: .red) }
 
-    @Test func marbleSplatterSplitAndGalaxyUseASecondColorButGlitterDoesNot() {
-        #expect(Set(Finish.allCases.filter(\.usesSecondColor)) == [.marble, .splatter, .split, .galaxy])
-        #expect(!Finish.glitter.usesSecondColor)
-    }
-
-    @Test func secondColorStartsAsWhiteAndBlackForSplitAndGalaxy() {
+    @Test func secondColorStartsAsWhiteAndBlackForSplit() {
         #expect(Finish.marble.defaultSecondColor == .white)
         #expect(Finish.splatter.defaultSecondColor == .white)
-        #expect(Finish.galaxy.defaultSecondColor == .black)
         #expect(Finish.split.defaultSecondColor == .black)
-        #expect(Finish.glitter.defaultSecondColor == nil)
     }
 
     @Test func finishesKeepTheAndroidOrderAndStoredNames() {
-        #expect(Finish.allCases.map(\.rawValue) == ["MARBLE", "SPLATTER", "SPLIT", "GALAXY", "GLITTER"])
+        #expect(Finish.allCases.map(\.rawValue) == ["MARBLE", "SPLATTER", "SPLIT"])
     }
 
     @Test func aDiscIsSolidWhenNoFinishIsSet() {
@@ -31,7 +24,7 @@ struct FinishTests {
         #expect(Disc(Draft()).secondColor == nil)
     }
 
-    @Test func pickingAFinishThatUsesASecondColorPreselectsIt() {
+    @Test func pickingAFinishPreselectsItsSecondColor() {
         var draft = red
         draft.pickFinish(.marble)
         #expect(draft.secondColor == .white)
@@ -40,9 +33,6 @@ struct FinishTests {
         var split = red
         split.pickFinish(.split)
         #expect(split.secondColor == .black)
-        var glitter = red
-        glitter.pickFinish(.glitter)
-        #expect(glitter.secondColor == nil)
     }
 
     @Test func pickingAFinishKeepsASecondColorAlreadyChosen() {
@@ -61,17 +51,8 @@ struct FinishTests {
         #expect(draft.finish == nil)
         #expect(draft.secondColor == .teal)
         #expect(draft.shownSecondColor == nil)
-        draft.pickFinish(.galaxy)
+        draft.pickFinish(.split)
         #expect(draft.shownSecondColor == .teal)
-    }
-
-    @Test func glitterHidesAKeptSecondColor() {
-        var draft = red
-        draft.pickFinish(.marble)
-        draft.secondColor = .teal
-        draft.pickFinish(.glitter)
-        #expect(draft.secondColor == .teal)
-        #expect(draft.shownSecondColor == nil)
     }
 
     @Test func turningTheVinylColorOffClearsTheFinishAndTheSecondColor() {
@@ -145,10 +126,10 @@ struct FinishTests {
 
     @Test func finishesAreNamedInBothLanguages() {
         let language = Language.pinned(.french)
-        #expect(Finish.allCases.map { $0.label(in: language) } == ["Marbré", "Splatter", "Bicolore", "Galaxy", "Pailleté"])
+        #expect(Finish.allCases.map { $0.label(in: language) } == ["Marbré", "Splatter", "Bicolore"])
         #expect((nil as Finish?).label(in: language) == "Unie")
         language.select(.english)
-        #expect(Finish.allCases.map { $0.label(in: language) } == ["Marble", "Splatter", "Split", "Galaxy", "Glitter"])
+        #expect(Finish.allCases.map { $0.label(in: language) } == ["Marble", "Splatter", "Split"])
         #expect((nil as Finish?).label(in: language) == "Solid")
     }
 }

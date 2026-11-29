@@ -1,7 +1,6 @@
 package com.kiwidev.physical.data
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -9,20 +8,14 @@ import org.junit.Test
 class FinishTest {
     private val red = Disc(format = Format.VINYL, vinylColor = VinylColor.RED)
 
-    @Test fun marbleSplatterSplitAndGalaxyUseASecondColorButSolidAndGlitterDoNot() {
-        assertEquals(
-            setOf(Finish.MARBLE, Finish.SPLATTER, Finish.SPLIT, Finish.GALAXY),
-            Finish.entries.filter { it.usesSecondColor }.toSet(),
-        )
-        assertFalse(Finish.GLITTER.usesSecondColor)
-    }
-
-    @Test fun secondColorStartsAsWhiteAndBlackForSplitAndGalaxy() {
+    @Test fun secondColorStartsAsWhiteAndBlackForSplit() {
         assertEquals(VinylColor.WHITE, Finish.MARBLE.defaultSecondColor)
         assertEquals(VinylColor.WHITE, Finish.SPLATTER.defaultSecondColor)
-        assertEquals(VinylColor.BLACK, Finish.GALAXY.defaultSecondColor)
         assertEquals(VinylColor.BLACK, Finish.SPLIT.defaultSecondColor)
-        assertNull(Finish.GLITTER.defaultSecondColor)
+    }
+
+    @Test fun finishesKeepTheIosOrderAndStoredNames() {
+        assertEquals(listOf("MARBLE", "SPLATTER", "SPLIT"), Finish.entries.map { it.name })
     }
 
     @Test fun aDiscIsSolidWhenNoFinishIsSet() {
@@ -32,10 +25,9 @@ class FinishTest {
         assertNull(Disc().secondColor)
     }
 
-    @Test fun pickingAFinishThatUsesASecondColorPreselectsIt() {
+    @Test fun pickingAFinishPreselectsItsSecondColor() {
         assertEquals(VinylColor.WHITE, red.withFinish(Finish.MARBLE).secondColor)
         assertEquals(VinylColor.BLACK, red.withFinish(Finish.SPLIT).secondColor)
-        assertNull(red.withFinish(Finish.GLITTER).secondColor)
     }
 
     @Test fun pickingAFinishKeepsASecondColorAlreadyChosen() {
@@ -48,13 +40,7 @@ class FinishTest {
         assertNull(solid.finish)
         assertEquals(VinylColor.TEAL, solid.secondColor)
         assertNull(solid.shownSecondColor)
-        assertEquals(VinylColor.TEAL, solid.withFinish(Finish.GALAXY).shownSecondColor)
-    }
-
-    @Test fun glitterHidesAKeptSecondColor() {
-        val glitter = red.withFinish(Finish.MARBLE).copy(secondColor = VinylColor.TEAL).withFinish(Finish.GLITTER)
-        assertEquals(VinylColor.TEAL, glitter.secondColor)
-        assertNull(glitter.shownSecondColor)
+        assertEquals(VinylColor.TEAL, solid.withFinish(Finish.SPLIT).shownSecondColor)
     }
 
     @Test fun turningTheVinylColorOffClearsTheFinishAndTheSecondColor() {

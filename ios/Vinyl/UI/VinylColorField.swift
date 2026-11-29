@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// "Vinyle couleur" switch; when on, a row of dots, the picked one ringed. Off = black (no Vinyl color).
-/// Mirrors the Android `VinylColorField`. Shown on vinyl Drafts only.
+/// Mirrors the Android `VinylColorField`. Lives in the `VinylColorSheet`, opened from the form's "Vinyle couleur" row.
 struct VinylColorField: View {
     @Binding var draft: Draft
     let language: Language

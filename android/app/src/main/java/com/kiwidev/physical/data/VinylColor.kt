@@ -20,7 +20,7 @@ enum class VinylColor(val argb: Long) {
     GOLD(0xFFC9A227),
     SILVER(0xFFB8BCC2),
     GREY(0xFF7D8085),
-    BROWN(0xFF6B4A32),
+    BROWN(0xFF5A3A22),
     TEAL(0xFF1F8A8A),
     BONE(0xFFE9E1CC),
     /** Only as a Second color: plain black wax is "no Vinyl color". Same near black as the black wax. */

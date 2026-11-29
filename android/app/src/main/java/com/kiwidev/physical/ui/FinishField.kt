@@ -35,8 +35,8 @@ import com.kiwidev.physical.data.waxSeed
 import com.kiwidev.physical.data.withFinish
 
 /**
- * The Finish choice of the form, under the Vinyl color: Solid then each Finish as a round preview with its name, the
- * picked one ringed. A Finish that uses a Second color adds a row of dots for it. Shown on vinyl Discs with a Vinyl color.
+ * The Finish choice of the [VinylColorSheet], under the Vinyl color: Solid then each Finish as a round preview with its name, the
+ * picked one ringed. Any Finish but Solid adds a row of dots for the Second color. Shown on vinyl Discs with a Vinyl color.
  */
 @Composable
 fun FinishField(d: Disc, onChange: (Disc) -> Unit) {
@@ -66,7 +66,7 @@ fun FinishField(d: Disc, onChange: (Disc) -> Unit) {
             }
         }
     }
-    if (d.finish?.usesSecondColor == true) {
+    if (d.finish != null) {
         Text(stringResource(AppR.string.form_second_color), style = MaterialTheme.typography.labelLarge)
         Row(
             Modifier.horizontalScroll(rememberScrollState()).selectableGroup(),

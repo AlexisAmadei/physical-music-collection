@@ -641,22 +641,6 @@
         }
       }
     },
-    "Galaxy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Galaxy"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Galaxy"
-          }
-        }
-      }
-    },
     "Gris" : {
       "localizations" : {
         "en" : {
@@ -973,22 +957,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os"
-          }
-        }
-      }
-    },
-    "Pailleté" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glitter"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pailleté"
           }
         }
       }

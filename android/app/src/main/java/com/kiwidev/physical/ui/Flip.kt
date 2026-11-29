@@ -218,16 +218,16 @@ private fun Modifier.saturate(amount: Float) = drawWithContent {
 
 /**
  * The record that slides out of the sleeve: 188 dp disc (black, or its Vinyl color), grooves, round cover as label,
- * 8 dp hole. Spins while [spinning] (1 turn / 1.8 s); the highlight stays fixed.
+ * 8 dp hole. Spins while [spinning], [degreesPerSecond] (default 1 turn / 1.8 s); the highlight stays fixed.
  */
 @Composable
-fun Vinyl(d: Disc, spinning: Boolean, modifier: Modifier = Modifier) {
+fun Vinyl(d: Disc, spinning: Boolean, modifier: Modifier = Modifier, degreesPerSecond: Float = 200f) {
     var angle by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(spinning) {
         if (!spinning) return@LaunchedEffect
         var last = 0L
         while (true) withFrameNanos { now ->
-            if (last != 0L) angle = (angle + (now - last) / 1e9f * 200f) % 360f
+            if (last != 0L) angle = (angle + (now - last) / 1e9f * degreesPerSecond) % 360f
             last = now
         }
     }
@@ -249,7 +249,6 @@ fun Vinyl(d: Disc, spinning: Boolean, modifier: Modifier = Modifier) {
                     r += 3.dp.toPx()
                 }
             }
-            WaxShimmer(wax, finish, seed, Modifier.fillMaxSize())
             Cover(d.coverUrl, Modifier.size(64.dp).clip(CircleShape))
             Canvas(Modifier.size(8.dp)) { drawCircle(Color.White) }
         }

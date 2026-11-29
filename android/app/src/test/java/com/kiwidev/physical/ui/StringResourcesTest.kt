@@ -85,7 +85,7 @@ class StringResourcesTest {
         "vinyl_color_purple", "vinyl_color_pink", "vinyl_color_white", "vinyl_color_clear",
         "vinyl_color_gold", "vinyl_color_silver", "vinyl_color_grey", "vinyl_color_brown", "vinyl_color_teal",
         "vinyl_color_bone", "vinyl_color_black", "disc_a11y_vinyl_finish", "disc_a11y_vinyl_finish_second", "disc_colors_pair",
-        "finish_solid", "finish_marble", "finish_splatter", "finish_split", "finish_galaxy", "finish_glitter",
+        "finish_solid", "finish_marble", "finish_splatter", "finish_split",
     )
 
     @Test fun searchScanAndFormStringsExistInBothLanguages() {
@@ -149,7 +149,7 @@ class StringResourcesTest {
         val fr = load("values-fr")
         val words = mapOf(
             "solid" to ("Solid" to "Unie"), "marble" to ("Marble" to "Marbré"), "splatter" to ("Splatter" to "Splatter"),
-            "split" to ("Split" to "Bicolore"), "galaxy" to ("Galaxy" to "Galaxy"), "glitter" to ("Glitter" to "Pailleté"),
+            "split" to ("Split" to "Bicolore"),
         )
         for ((key, pair) in words) {
             assertEquals(key, pair.first, en.getValue("finish_$key").text)
@@ -161,10 +161,10 @@ class StringResourcesTest {
         val en = load("values")
         val fr = load("values-fr")
         assertEquals("red marble vinyl with black", String.format(en.getValue("disc_a11y_vinyl_finish_second").text, "red", "marble", "black"))
-        assertEquals("red glitter vinyl", String.format(en.getValue("disc_a11y_vinyl_finish").text, "red", "glitter"))
+        assertEquals("red splatter vinyl", String.format(en.getValue("disc_a11y_vinyl_finish").text, "red", "splatter"))
         assertEquals("Red and black", String.format(en.getValue("disc_colors_pair").text, "Red", "black"))
         assertEquals("Vinyle couleur rouge marbré noir", String.format(fr.getValue("disc_a11y_vinyl_finish_second").text, "rouge", "marbré", "noir"))
-        assertEquals("Vinyle couleur rouge pailleté", String.format(fr.getValue("disc_a11y_vinyl_finish").text, "rouge", "pailleté"))
+        assertEquals("Vinyle couleur rouge splatter", String.format(fr.getValue("disc_a11y_vinyl_finish").text, "rouge", "splatter"))
         assertEquals("Rouge et noir", String.format(fr.getValue("disc_colors_pair").text, "Rouge", "noir"))
     }
 

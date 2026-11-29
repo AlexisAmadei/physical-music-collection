@@ -77,13 +77,21 @@ struct VinylWax: Equatable, Sendable {
 
     init(_ disc: Disc) {
         // Only vinyl shows its Vinyl color; a CD keeps its value hidden.
-        let color = disc.shownVinylColor
+        self.init(color: disc.shownVinylColor, finish: disc.shownFinish, second: disc.shownSecondColor, seed: disc.waxSeed)
+    }
+
+    /// The wax the Draft's Disc will have: the preview of the Vinyl color sheet.
+    init(_ draft: Draft) {
+        self.init(color: draft.shownVinylColor, finish: draft.shownFinish, second: draft.shownSecondColor, seed: draft.waxSeed)
+    }
+
+    private init(color: VinylColor?, finish: Finish?, second: VinylColor?, seed: UInt64) {
         argb = color?.argb ?? Self.black
         grooves = color?.light == true ? .dark : .light
         base = color
-        finish = disc.shownFinish
-        second = disc.shownSecondColor
-        seed = disc.waxSeed
+        self.finish = finish
+        self.second = second
+        self.seed = seed
     }
 
     /// What to draw for the Finish: nil for Solid (plain wax needs no image). `side` is the image side in pixels.

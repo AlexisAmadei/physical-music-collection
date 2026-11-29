@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The Finish choice of the Draft form, under the Vinyl color: Solid then each Finish as a round preview with its name,
-/// the picked one ringed. A Finish that uses a Second color adds a row of dots for it.
+/// The Finish choice of the `VinylColorSheet`, under the Vinyl color: Solid then each Finish as a round preview with its
+/// name, the picked one ringed. Any Finish but Solid adds a row of dots for the Second color.
 /// Mirrors the Android `FinishField`. Shown on vinyl Drafts with a Vinyl color.
 struct FinishField: View {
     @Binding var draft: Draft
@@ -37,7 +37,7 @@ struct FinishField: View {
                         }
                     }
                 }
-                if let finish = draft.finish, finish.usesSecondColor {
+                if draft.finish != nil {
                     Text("Deuxième couleur").font(.subheadline.weight(.medium))
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {

@@ -48,13 +48,6 @@ struct VinylColorTests {
 
         language.select(.english)
         #expect(disc.coverLabel(in: language) == "Currents, Tame Impala, red marble vinyl with black, 2015")
-
-        // A Finish with no Second color reads without one.
-        var glitter = draft
-        glitter.pickFinish(.glitter)
-        #expect(Disc(glitter).coverLabel(in: language) == "Currents, Tame Impala, red glitter vinyl, 2015")
-        language.select(.french)
-        #expect(Disc(glitter).coverLabel(in: language) == "Currents, Tame Impala, Vinyle couleur rouge pailleté, 2015")
     }
 
     @Test func aCDOrASolidDiscReadsNoFinish() {
@@ -76,9 +69,6 @@ struct VinylColorTests {
         #expect(Disc(draft).finishLine(in: language) == "Marbré · Rouge et bleu canard")
         language.select(.english)
         #expect(Disc(draft).finishLine(in: language) == "Marble · Red and teal")
-
-        draft.pickFinish(.glitter)
-        #expect(Disc(draft).finishLine(in: language) == "Glitter · Red")
     }
 
     @Test func finishLineIsNilForSolidCDAndUncoloredDiscs() {

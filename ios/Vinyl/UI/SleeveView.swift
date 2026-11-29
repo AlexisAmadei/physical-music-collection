@@ -174,13 +174,23 @@ private struct Barcode: View {
 /// The vinyl Disc out of its sleeve: a 188 pt disc in its wax (`VinylWax`), grooves, the round cover as its label and
 /// an 8 pt hole. Turns by `spin` degrees; the highlight stays fixed.
 struct VinylView: View {
-    let disc: Disc
+    let wax: VinylWax
+    let coverURL: URL?
     let spin: Double
     @Environment(\.displayScale) private var displayScale
     @State private var rendered: RenderedWax?
 
+    init(disc: Disc, spin: Double) {
+        self.init(wax: VinylWax(disc), coverURL: disc.coverURL, spin: spin)
+    }
+
+    init(wax: VinylWax, coverURL: URL?, spin: Double) {
+        self.wax = wax
+        self.coverURL = coverURL
+        self.spin = spin
+    }
+
     var body: some View {
-        let wax = VinylWax(disc)
         let look = wax.look(side: Int((188 * displayScale).rounded()))
         let image = rendered.image(for: look)
         ZStack {
@@ -203,8 +213,7 @@ struct VinylView: View {
                         r += 3
                     }
                 }
-                WaxShimmer(base: wax.base, finish: wax.finish, seed: wax.seed)
-                Cover(url: disc.coverURL)
+                Cover(url: coverURL)
                     .frame(width: 64, height: 64)
                     .clipShape(Circle())
                 Circle().fill(.white).frame(width: 8, height: 8)

@@ -4,6 +4,7 @@ import SwiftUI
 /// then go back to the previous screen.
 struct DraftScreen: View {
     @Bindable var app: AppModel
+    @State private var editingVinylColor = false
 
     var body: some View {
         Form {
@@ -17,8 +18,9 @@ struct DraftScreen: View {
                 Text("VINYL").tag(Format.vinyl)
             }
             .pickerStyle(.segmented)
-            if app.draft.showsVinylColorField { VinylColorField(draft: $app.draft, language: app.language) }
-            if app.draft.showsFinishField { FinishField(draft: $app.draft, language: app.language) }
+            if app.draft.showsVinylColorField {
+                VinylColorRow(draft: app.draft, language: app.language) { editingVinylColor = true }
+            }
             if app.draft.showsSpeedField { SpeedField(draft: $app.draft, language: app.language) }
             StarPicker(draft: $app.draft)
             TextField("Comment", text: $app.draft.comment, axis: .vertical)
@@ -38,5 +40,13 @@ struct DraftScreen: View {
             }
         }
         .navigationTitle(app.draft.isNew ? Text("Add disc") : Text("Edit disc"))
+        .sheet(isPresented: $editingVinylColor) {
+            VinylColorSheet(draft: app.draft, language: app.language) { edited in
+                app.draft.vinylColor = edited.vinylColor
+                app.draft.finish = edited.finish
+                app.draft.secondColor = edited.secondColor
+                editingVinylColor = false
+            }
+        }
     }
 }

@@ -422,40 +422,6 @@ private fun DiscRow(d: Disc, onClick: () -> Unit) = ListItem(
     supportingContent = { Text(listOfNotNull(d.artist, d.year?.toString(), d.format.tag()).joinToString(" · ")) },
 )
 
-/** "Vinyle couleur" switch; when on, a row of 24 dp dots, the picked one ringed. Off = black (null). */
-@Composable
-private fun VinylColorField(color: VinylColor?, onChange: (VinylColor?) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(AppR.string.form_vinyl_color))
-        Switch(color != null, { onChange(if (it) VinylColor.RED else null) })
-    }
-    if (color == null) return
-    Row(
-        Modifier.horizontalScroll(rememberScrollState()).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        VinylColor.firstChoices.forEach { c ->
-            val on = c == color
-            val colorName = c.displayName()
-            Box(
-                Modifier
-                    .size(32.dp)
-                    .clip(CircleShape)
-                    .selectable(on, role = Role.RadioButton) { onChange(c) }
-                    .semantics { contentDescription = colorName }
-                    .border(2.dp, if (on) Palette.Ink else Color.Transparent, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(Modifier.size(24.dp).clip(CircleShape).background(Color(c.argb)).border(1.dp, Palette.Line, CircleShape))
-            }
-        }
-    }
-}
-
 /** "33 | 45" segmented control, nothing selected at first. Tapping the selected one clears it (null). */
 @Composable
 private fun SpeedField(speed: Speed?, onChange: (Speed?) -> Unit) {
@@ -479,6 +445,7 @@ private fun SpeedField(speed: Speed?, onChange: (Speed?) -> Unit) {
 @Composable
 fun EditScreen(vm: AppVm, nav: NavHostController) {
     var d by remember { mutableStateOf(vm.draft) }
+    var editingVinylColor by remember { mutableStateOf(false) }
     // Raw text so "12," survives while typing; parsed into the Disc on save.
     val language = currentLanguage()
     var seen by remember(language) { mutableStateOf(Price.input(vm.draft.seenPrice, language)) }
@@ -494,10 +461,17 @@ fun EditScreen(vm: AppVm, nav: NavHostController) {
             Format.entries.forEach { f -> FilterChip(d.format == f, { d = d.copy(format = f) }, { Text(f.tag()) }) }
         }
         if (d.format == Format.VINYL) {
-            VinylColorField(d.vinylColor) { d = d.withVinylColor(it) }
-            FinishField(d) { d = it }
+            VinylColorRow(d) { editingVinylColor = true }
             SpeedField(d.speed) { d = d.copy(speed = it) }
         }
+        if (editingVinylColor) VinylColorSheet(
+            d,
+            onDone = { edited ->
+                d = d.copy(vinylColor = edited.vinylColor, finish = edited.finish, secondColor = edited.secondColor)
+                editingVinylColor = false
+            },
+            onDismiss = { editingVinylColor = false },
+        )
         Row {
             (1..5).forEach { i ->
                 IconButton({ d = d.copy(rating = if (d.rating == i) 0 else i) }) {
